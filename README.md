@@ -29,7 +29,7 @@ The module itself exports only a `RoyalRoadAPI` class which, by itself, has no m
 
 ### Responses
 
-All responses and errors are either an instance of a [`RoyalResponse`](https://fsoc.gitlab.io/royalroadl-api/classes/royalresponse.html) or a [`RoyalError`](https://fsoc.gitlab.io/royalroadl-api/classes/royalerror.html), which extends `RoyalResponse`. This is done to easily allow for meta information to be tacked onto responses, and to have a consistent interface between user and module. Note that the `RoyalError` acts similarly to the NodeJS `Error` object, in that it captures and returns a short stack trace.
+All responses and errors are either an instance of a [`RoyalResponse`](https://fs-c.github.io/royalroad-api/classes/RoyalResponse.html) or a [`RoyalError`](https://fs-c.github.io/royalroad-api/classes/RoyalError.html), which extends `RoyalResponse`. This is done to easily allow for meta information to be tacked onto responses, and to have a consistent interface between user and module. Note that the `RoyalError` acts similarly to the NodeJS `Error` object, in that it captures and returns a short stack trace.
 
 For example, a call to `RoyalRoadAPI#fiction.getFiction()` might yield the following response on success:
 
