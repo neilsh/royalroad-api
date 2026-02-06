@@ -2,18 +2,23 @@ import { readFileSync } from 'node:fs';
 
 const HOST_NAME = 'www.royalroad.com';
 
+let cachedVersion: string | null = null;
+
 /**
  * Get the version read from package.json.
  */
 export function getVersion() {
-    try {
-        // TODO: This isn't going to change at runtime, just fetch it once and
-        //       return that on subsequent calls.
-        const { version } = JSON.parse(readFileSync('./package.json', 'utf8'));
+    if (cachedVersion !== null) {
+        return cachedVersion;
+    }
 
-        return version;
+    try {
+        const { version } = JSON.parse(readFileSync('./package.json', 'utf8'));
+        cachedVersion = version;
+        return cachedVersion;
     } catch (err: unknown) {
-        return '0.0.0';
+        cachedVersion = '0.0.0';
+        return cachedVersion;
     }
 }
 

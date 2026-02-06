@@ -135,7 +135,7 @@ export class Requester {
             return response.body;
         } catch (error: unknown) {
             this.debug('request error %O', error);
-            throw new RoyalError(error instanceof Error ? error.message : 'Unkown error');
+            throw new RoyalError(error instanceof Error ? error.message : 'Unknown error');
         }
     }
 
